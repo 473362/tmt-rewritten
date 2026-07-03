@@ -3,11 +3,11 @@ import { Layer } from "@framework/core/layer";
 export default {
   first: {
     title: "TMT Rewritten",
-    text: "Welcome to The Modding Tree Rewritten!<br>There is the first Layer - Alpha.<br><br>欢迎来到模组树重制版！<br>这里是第一层——阿尔法。"
+    text: "欢迎来到模组树重制版！但是我不知道这是怎么运行的……，算了，想到什么就写什么吧"
   },
-  newLetter: {
-    title: "Beta",
-    text: "You have unlocked the second layer. New upgrades are provided!<br><br>你已解锁第二层。现在出现了新升级！",
+  newLetter: {//这对吗？
+    title: "修改了一下这树的/src/framework/core/stores/storage.js",
+    text: "这树有意思的，我再给你几个a升级",
     isUnlocked: () => Layer.beta.milestones[0].isReached
   }
 };

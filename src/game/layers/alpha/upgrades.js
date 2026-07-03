@@ -7,60 +7,67 @@ import { Resources } from "@framework/resources";
 export default {
   11: {
     id: 11,
-    title: "First Upgrade",
+    title: "安装node并运行",
     // Description can be a function or a string
     // If there are some number, use function with format is better
-    description: () => `You are starting to produce points. (${format(1)}/s)`,
+    description: () => `这个游戏运行起来了，加${format(1)}点数每秒`,
     // Effect can be a function or a string
     effect: DC.D1,
     cost: DC.D1
   },
   12: {
     id: 12,
-    title: "Alpha Boost",
-    description: "Alpha Points boost point gain.",
+    title: "随便翻原代码看看",
+    description: "发现这个树有很多文件，没有README.md，以及这个升级能翻倍点数获取",
     // Layer[id] get a LayerState instance
-    effect: () => Resources.get("alpha").value.pow(0.25).add(1),
+    effect: DC.D2,
     // FormatEffect can show the effect with formatting
-    formatEffect: value => formatX(value),
+    formatEffect: formatX,
     cost: DC.D2,
     isUnlocked: () => Layer.alpha.upgrades[11].isBought
   },
-  13: {
-    id: 13,
-    title: "Self Powered",
-    description: "Point boosts itself.",
-    effect: () => Resources.get("default").value.pow(0.1).div(5).add(1),
-    formatEffect: value => formatX(value),
-    cost: DC.D5,
+  13: {//Your browser is not supported.Please update to a newer browser.//我update你冯
+    id: 13,//666//什么叫一步一改//什么//我这
+    title: "看了一下游戏画面",//这byd加载//确实慢
+    description: "发现“你有0.00 α点数s”，我看看这点数行不行，基于α点数加成点数",
+    effect: () => Resources.get("alpha").value.pow(0.5).add(1),
+    formatEffect: formatX,
+    cost: DC.D5,//https://fictional-space-enigma-wvp5p9rxvp73vvgr-3000.app.github.dev/
     isUnlocked: () => Layer.alpha.upgrades[12].isBought
   },
   14: {
-    id: 14,
-    title: "Easy Reset",
-    description: "You can gain more Alpha Points based on Alpha Points you have.",
-    effect: () => Resources.get("alpha").value.add(1).log10().times(0.05).add(1).powEffectOf(Layer.alpha.upgrades[21]),
-    formatEffect: value => formatX(value),
+    id: 14,//炸
+    title: "玩玩看看",
+    description: "这个升级基于α加成α获取，然后就发现这树的自动保存有问题",
+    effect: () => Resources.get("alpha").value.add(2).log2(),
+    formatEffect: formatX,
     cost: DC.E1,
     isUnlocked: () => Layer.alpha.upgrades[13].isBought,
-    tooltip: "Purchase to unlock the next layer!"
+    tooltip: "我在下一个层展示一些东西"
   },
-  21: {
-    id: 21,
-    title: "Search Upgrade",
-    description: "Beta Point provides a power to Upgrade 14.",
-    effect: () => Resources.get("beta").value.add(1).sqrt(),
-    formatEffect: value => formatPow(value),
+  21: {//对
+    id: 21,//等一下，这树的自动保存有问题
+    title: "β层终于来加成了",
+    description: "这个升级能加成14？实际上这个升级加成的是α获取",
+    effect: () => Resources.get("beta").value.add(1).layeradd10(-0.1),
+    formatEffect: formatPow,
     cost: DC.D20,
     isUnlocked: () => Layer.alpha.upgrades[14].isBought && Layer.beta.milestones[0].isReached
   },
   22: {
     id: 22,
-    title: "Alphabet Basic",
-    description: "Unlock 'Spell Word' button",
+    title: "哇还有操作墙",
+    description: "解锁 'Spell Word' 按钮",
     cost: DC.D40,
     isUnlocked: () => Layer.alpha.upgrades[21].isBought
-  }
+  },
+  23: {//你看懂那些代码了吗？
+    id: 23,
+    title: "回响形态了",
+    description: "回响形态",
+    cost: DC.D40,
+    isUnlocked: () => Layer.alpha.upgrades[22].isBought
+  },
 }
 
 // Note: we use Effect instance to apply effect,

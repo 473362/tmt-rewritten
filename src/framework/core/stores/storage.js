@@ -16,7 +16,7 @@ export const useGameStorageStore = defineStore("gameStorage", {
   state: () => ({
     _timeSinceLastSave: 0,
     hasSaved: false,
-    saveInterval: 20000,
+    saveInterval: 200,
   }),
 
   getters: {

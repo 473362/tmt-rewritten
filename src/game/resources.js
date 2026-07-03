@@ -7,7 +7,7 @@ import { Effects } from "@framework/core/game-mechanics";
 import { DC } from "@framework/utils/constants";
 
 Resources.register("default", {
-  name: "Point",
+  name: "点数",
   isDefault: true,
   getValue() { return usePlayerStore().player.resource; },
   setValue(value) { usePlayerStore().player.resource = value; },
@@ -28,6 +28,6 @@ Resources.register("words", {
   setValue(value) { usePlayerStore().getLayer("alpha").words = value; }
 });
 
-Resources.bindLayer("alpha", "alpha", { name: "Alpha Point" });
-Resources.bindLayer("beta", "beta", { name: "Beta Point" });
+Resources.bindLayer("alpha", "alpha", { name: "α点数" });
+Resources.bindLayer("beta", "beta", { name: "β点数" });
 Resources.bindLayer("gamma", "gamma", { name: "Gamma Point" });
