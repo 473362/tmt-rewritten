@@ -18,7 +18,8 @@ Resources.register("default", {
       Layer.alpha.effects.words,
       Layer.alpha.upgrades[11],
       Layer.alpha.upgrades[12],
-      Layer.alpha.upgrades[13]
+      Layer.alpha.upgrades[13],
+      Layer.beta.effects.b11,
     );
    }
 });
@@ -31,3 +32,6 @@ Resources.register("words", {
 Resources.bindLayer("alpha", "alpha", { name: "α点数" });
 Resources.bindLayer("beta", "beta", { name: "β点数" });
 Resources.bindLayer("gamma", "gamma", { name: "Gamma Point" });
+
+
+Resources.bindLayer("wheel", "wheel", { name: "个轮子" });

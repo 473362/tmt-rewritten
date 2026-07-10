@@ -39,7 +39,7 @@ export default {
     id: 14,//炸
     title: "玩玩看看",
     description: "这个升级基于α加成α获取，然后就发现这树的自动保存有问题",
-    effect: () => Resources.get("alpha").value.add(2).log2(),
+    effect: () => Resources.get("alpha").value.add(4).log(4).pow(Layer.alpha.upgrades[21].isBought?Layer.alpha.upgrades[21].effectValue:1),
     formatEffect: formatX,
     cost: DC.E1,
     isUnlocked: () => Layer.alpha.upgrades[13].isBought,
@@ -47,25 +47,25 @@ export default {
   },
   21: {//对
     id: 21,//等一下，这树的自动保存有问题
-    title: "β层终于来加成了",
-    description: "这个升级能加成14？实际上这个升级加成的是α获取",
-    effect: () => Resources.get("beta").value.add(1).layeradd10(-0.1),
+    title: "我问了群友一个问题",
+    description: "群友很强，所以我让这个升级加成u14",
+    effect: () => Resources.get("beta").value.add(2).log2().cbrt(),
     formatEffect: formatPow,
     cost: DC.D20,
     isUnlocked: () => Layer.alpha.upgrades[14].isBought && Layer.beta.milestones[0].isReached
   },
   22: {
     id: 22,
-    title: "哇还有操作墙",
-    description: "解锁 'Spell Word' 按钮",
+    title: "不说了，我去学习一下Vue.js",
+    description: "你解锁 'Spell Word' 按钮",
     cost: DC.D40,
     isUnlocked: () => Layer.alpha.upgrades[21].isBought
   },
   23: {//你看懂那些代码了吗？
     id: 23,
-    title: "回响形态了",
-    description: "回响形态",
-    cost: DC.D40,
+    title: "你还在这？",
+    description: "给你削一下旁边那个空的层吧？",
+    cost: DC.E2,
     isUnlocked: () => Layer.alpha.upgrades[22].isBought
   },
 }

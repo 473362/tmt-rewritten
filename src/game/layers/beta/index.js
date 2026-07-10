@@ -14,9 +14,22 @@ export default {
   checkEvent: GAME_EVENT.UPGRADE_BOUGHT,
   color: "#f5a937",
   getPlayerData() {
-    return {};
+    return {b11:DC.D0};
   },
   resource: () => Resources.get("beta"),
+  effects: {
+    b11: {
+      effect: () => usePlayerStore().player.layers.beta.b11.factorial(),
+    }
+  },
+  customFunctions: {
+    buy() {
+      debugger;
+      const p=usePlayerStore().player.layers[this.id];
+      if(p.b11.lte(Resources.get("beta").value))
+      Resources.get("beta").add(p.b11.neg()),p.b11=p.b11.add(1);
+    }
+  },
   prestige: {
     baseResource: () => Resources.get("alpha"),
     startingResource: DC.D0,
@@ -24,7 +37,7 @@ export default {
     requirement: new ExponentialRequirement({
       baseReq: DC.E1,
       base: DC.D3,
-      exponent: DC.D1
+      exponent: DC.D2
     }),
     resetFn() {
       Resources.get("default").reset();

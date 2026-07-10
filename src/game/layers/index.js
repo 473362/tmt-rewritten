@@ -1,18 +1,22 @@
 import alpha from "./alpha";
 import beta from "./beta";
+import wheel from "./wheel";
 
 export const LayerData = {
   alpha,
-  beta
+  beta,
+  wheel,
 };
 
 export const LayerLayout = [
-  ["alpha"],
-  ["beta"]
+  ["alpha","wheel",],
+  ["beta",],
+];
+
+export const SidebarLayers = [
+
 ];
 
 export const LayerConnections = [
-  ["alpha", "beta"]
+  ["alpha", "beta",{stroke:"#ffffff","stroke-width":"8px"}],
 ]
-
-export const SidebarLayers = [];

@@ -36,6 +36,7 @@ export default {
   customFunctions: {
     spellWord() {
       Resources.get("words").add(1);
+      //console.log(player.layers[this.id]);
     }
   },
   // Prestige data
@@ -46,7 +47,7 @@ export default {
       baseReq: DC.D5,
       power: DC.D2,
       gainMult: () => Layer.alpha.upgrades[14].effectOrDefault(DC.D1),//所以要muler
-      gainPow:()=>Layer.alpha.upgrades[21].effectOrDefault(DC.D1),//muler的加成是默认1的
+      //gainPow:()=>Layer.alpha.upgrades[21].effectOrDefault(DC.D1),//muler的加成是默认1的
     }),
     resetFn() {
       Resources.get("default").value = DC.D0;
