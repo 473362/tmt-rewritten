@@ -8,11 +8,11 @@ registerModInfo({
   discordName: "AD2群的",
   discordLink: "1037470315",
   startingResource: new Decimal(10),//这不适合放这里吧
-  versionDisplay: "0.7.0",
-  version: 0,
+  versionDisplay: "ω²7+ω",
+  version: 1,
   versionTitle: "Literally nothing",
   allowSmall: true,
-  pluralization: true,
+  pluralization: false,
   language: "zh",
   devSaveKey: "tmtr-dev-save",
   saveKey: "tmtr-save"

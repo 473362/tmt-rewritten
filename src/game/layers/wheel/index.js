@@ -12,7 +12,7 @@ import { Resources } from "@framework/resources";
 // "DC" means "Decimal Constant", which caches most common decimals (See constants.js)
 
 export default {
-  id: "wheel", //必填
+  id: "wheel", //必填，不能为all
   name: "", // 默认
   requirement: () => true, 
   checkEvent: GAME_EVENT.AFTER_LOADING, 
@@ -47,14 +47,15 @@ export default {
   // Prestige data
   prestige: {
     baseResource: () => Resources.get("default"),
-    type: LAYER_TYPE.NORMAL,
+    type: LAYER_TYPE.STATIC,
     requirement:{
       requirementAt(pending){//下一个在……，会影响是否能prestige
 
-        return Resources.get("default").value.mul(2).pow(Layer.alpha.upgrades[14].isBought?0.9:1).add(10)
+        return Resources.get("default").value.pow(Layer.alpha.upgrades[23].isBought?0.9:1).mul(pending.add(1)).add(0.00001)
+
         //若baseResource().lt(requirementAt(DC.D0)),则不能prestige
       },bulkAt(baseResource){//获取
-        return DC.D0;
+        return Layer.alpha.upgrades[23].isBought?baseResource.pow(0.1):DC.D0;
 
       },mulBulk(x){//神秘
         return DC.D0

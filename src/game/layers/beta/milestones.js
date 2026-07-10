@@ -11,6 +11,14 @@ export default [
     description: "好的，通过群友的帮助，我树的层连线变细了"
   },{
     id: 2,
+    requirement: DC.D3,
+    description: "我开局给你一个b层可购买，你帮我看看这个的颜色怎么变化的不及时"
+  },{
+    id: 3,
+    requirement: DC.D4,
+    description: "然后我里程碑怎么没了，我就购买了一下可购买啊！"
+  },{
+    id: 4,
     requirement: DC.E10,
     description: "啊……"
   },
