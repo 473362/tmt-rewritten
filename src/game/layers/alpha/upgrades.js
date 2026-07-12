@@ -56,7 +56,7 @@ export default {
   },
   22: {
     id: 22,
-    title: "不说了，我去学习一下Vue.js",
+    title: "不说了，我去学习一下Vue3",
     description: "你解锁 'Spell Word' 按钮",
     cost: DC.D40,
     isUnlocked: () => Layer.alpha.upgrades[21].isBought
@@ -65,8 +65,15 @@ export default {
     id: 23,
     title: "你还在这？",
     description: "给你削一下旁边那个空的层吧？",
-    cost: DC.E2,
+    cost: DC.E3,
     isUnlocked: () => Layer.alpha.upgrades[22].isBought
+  },
+  24: {
+    id: 24,
+    title: "笑死，根本学不会Vue3",
+    description: "我该怎么办？",
+    cost: DC.E5,
+    isUnlocked: () => Layer.alpha.upgrades[23].isBought
   },
 }
 
